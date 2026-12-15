@@ -7,15 +7,15 @@ const make = (id, en, ko, tag = 'Python') => new Project({
   tags: [{ en: tag, ko: tag === 'Python' ? 'Python' : '환경 데이터' }]
 });
 
-test('search and filter use real bilingual project data, then reset restores original order', () => {
+test('bilingual search and tag filter, then reset restores original order', () => {
   const catalog = new ProjectCatalog([
     make('water', 'Water Analysis', '수질 분석'),
-    make('tool', 'Monitoring Tool', '모니터링 도구', 'Environment')
+    make('tool', 'Monitoring Tool', '모니터링 도구', 'Environmental Data')
   ]);
   catalog.setQuery('수질');
   assert.deepEqual(catalog.results().map(item => item.id), ['water']);
   catalog.setQuery('');
-  catalog.setTag('Environment');
+  catalog.setTag('Environmental Data');
   assert.deepEqual(catalog.results().map(item => item.id), ['tool']);
   assert.equal(catalog.numberOf(catalog.results()[0]), 2);
   catalog.setQuery('missing');
@@ -37,8 +37,8 @@ test('invalid project and duplicate id leave valid catalog untouched', () => {
 test('new item joins catalog without changing existing items', () => {
   const first = make('water', 'Water', '수질');
   const catalog = new ProjectCatalog([first]);
-  catalog.add(make('tool', 'Tool', '도구', 'Environment'));
+  catalog.add(make('tool', 'Tool', '도구', 'Environmental Data'));
   assert.equal(catalog.size, 2);
   assert.equal(first.title('en'), 'Water');
-  assert.deepEqual(catalog.tags().map(item => item.en), ['Python', 'Environment']);
+  assert.deepEqual(catalog.tags().map(item => item.en), ['Python', 'Environmental Data']);
 });
