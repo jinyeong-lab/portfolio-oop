@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071A1F">
+  <meta name="description" content="Jinyeong's portfolio: Environmental Science, Computer Engineering, and Water Quality Research.">
+  <title>Jinyeong | Environment × Technology</title>
+  <style>
+    :root {
+      --bg: #071a1f;
+      --panel: #102a30;
+      --panel2: #15343b;
+      --aqua: #62e0d0;
+      --lime: #c3e889;
+      --text: #edf7f4;
+      --muted: #a2bdb9;
+      --border: #2a4b50;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 5px;
+    }
+    .container {
+      width: min(1120px, 90%);
+      margin: 0 auto;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 26, 31, .96);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .logo span { color: var(--aqua); }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: .88rem;
+      color: var(--muted);
+    }
+    .links a:hover { color: var(--aqua); }
+
+    .language-toggle {
+      appearance: none; font: inherit; color: var(--aqua); background: transparent;
+      border: 1px solid var(--border); border-radius: 8px; padding: 5px 11px;
+      cursor: pointer; line-height: 1.3;
+    }
+    .language-toggle:hover { border-color: var(--aqua); }
+    .language-toggle:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+    [lang="ko"] .eyebrow, [lang="ko"] .section-num,
+    [lang="ko"] .research-label, [lang="ko"] .project-state { letter-spacing: .03em; }
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 35%,
+          rgba(40, 143, 135, .16), transparent 50%);
+    }
+    .hero-inner {
+      min-height: 670px;
+      padding: 100px 0;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 55px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--lime);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2.65rem, 5vw, 4.6rem);
+      line-height: 1.15;
+      letter-spacing: -2px;
+      margin: 22px 0 26px;
+    }
+    .gradient-text {
+      background: linear-gradient(110deg,
+        var(--aqua), var(--lime));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      max-width: 530px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+    .actions {
+      margin-top: 32px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 9px;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+    .btn-primary {
+      color: #08211f;
+      background: var(--aqua);
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary:hover { background: var(--lime); }
+    .btn-outline:hover { border-color: var(--aqua); }
+
+    /* WATER / DATA VISUAL */
+    .visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+    }
+    .orb {
+      position: relative;
+      width: min(100%, 410px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid rgba(98,224,208,.3);
+      background:
+        radial-gradient(circle at 35% 30%,
+          rgba(98,224,208,.24), transparent 50%),
+        linear-gradient(150deg,#18464a,#09252d);
+      box-shadow: 0 0 90px rgba(54,166,156,.12);
+      overflow: hidden;
+      animation: float 7s ease-in-out infinite;
+    }
+    .orb::before, .orb::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      border: 1px dashed rgba(98,224,208,.25);
+    }
+    .orb::after { inset: 24%; }
+    .wave-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .orb-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      text-shadow: 0 2px 15px #071a1f;
+      pointer-events: none;
+    }
+    .orb-center strong {
+      font-size: 2.5rem;
+      letter-spacing: -2px;
+    }
+    .orb-center small {
+      color: var(--lime);
+      font-size: .72rem;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+    .visual-caption {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      padding: 10px 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .visual-caption span { color: var(--aqua); }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* SHARED SECTIONS */
+    section { padding: 95px 0; scroll-margin-top: 90px; }
+    .section-top { margin-bottom: 35px; }
+    .section-num {
+      color: var(--aqua);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(1.8rem, 3vw, 2.55rem);
+      letter-spacing: -1px;
+      line-height: 1.25;
+    }
+    .desc {
+      color: var(--muted);
+      max-width: 670px;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 20px;
+    }
+    .card {
+      min-width: 0;
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: transform .3s ease, border-color .3s ease,
+        background .3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--aqua);
+      background: var(--panel2);
+    }
+    .card h3 { margin: 12px 0; font-size: 1.17rem; }
+    .card p, .card li { color: var(--muted); }
+    .card p:last-child { margin-bottom: 0; }
+    .card-icon { color: var(--lime); font-size: 1.8rem; }
+    .tag {
+      display: inline-block;
+      border: 1px solid #426863;
+      border-radius: 30px;
+      padding: 5px 13px;
+      margin: 5px 5px 5px 0;
+      font-size: .82rem;
+      color: var(--aqua);
+    }
+    .subtle-section {
+      background: linear-gradient(180deg,
+        rgba(20,61,66,.17),rgba(7,26,31,0));
+    }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 18px;
+    }
+    .research-label {
+      color: var(--lime);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .research-heading {
+      padding-bottom: 25px;
+      max-width: 750px;
+    }
+    .project-state {
+      display: inline-block;
+      font-size: .72rem;
+      color: var(--lime);
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .contact-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    .contact-card p {
+      max-width: 590px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .project-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .project-controls input, .project-controls select, .project-controls button {
+      font: inherit; color: var(--text); background: var(--panel);
+      border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
+    }
+    .project-controls button { cursor: pointer; }
+    .project-controls :focus-visible { outline: 2px solid var(--lime); }
+    #project-count, #project-empty { color: var(--muted); }
+    #project-empty { padding: 25px 0; }
+    [hidden] { display: none !important; }
+
+    /* MOBILE */
+    @media (max-width: 850px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 70px 0; }
+      .visual { min-height: 330px; }
+      .orb { max-width: 320px; }
+      .research-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 15px 0; align-items: flex-start;
+        flex-direction: column; }
+      .links { gap: 12px 18px; }
+      .hero-inner { gap: 20px; }
+      h1 { letter-spacing: -1px; }
+      section { padding: 65px 0; scroll-margin-top: 130px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 23px; }
+      .visual-caption { right: 0; bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    
+/* ========================================
+   PORTFOLIO DESIGN POLISH
+   Typography, Cards, Motion & Mobile
+   ======================================== */
+
+/* 1. TYPOGRAPHY */
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 4.7vw, 4.3rem);
+  line-height: 1.12;
+}
+
+h2 {
+  line-height: 1.3;
+}
+
+.hero p,
+.desc,
+.card p {
+  line-height: 1.85;
+}
+
+/* 2. CARD DESIGN */
+.card {
+  background: linear-gradient(
+    145deg,
+    rgba(21, 52, 59, 0.95),
+    rgba(12, 38, 45, 0.98)
+  );
+
+  border: 1px solid rgba(98, 224, 208, 0.15);
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(98, 224, 208, 0.55);
+
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.22),
+    0 0 24px rgba(98, 224, 208, 0.05);
+}
+
+/* 3. BUTTON DESIGN */
+.btn {
+  border-radius: 10px;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 24px rgba(98, 224, 208, 0.2);
+}
+
+/* 4. WATER ANIMATION */
+.wave-svg {
+  animation: waveMove 9s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes waveMove {
+  0% {
+    transform: translateX(-8px) scale(1.03);
+  }
+
+  100% {
+    transform: translateX(8px) scale(1.03);
+  }
+}
+
+/* 5. RESPONSIVE DESIGN */
+@media (max-width: 850px) {
+  .hero-inner {
+    gap: 35px;
+    min-height: auto;
+  }
+
+  .visual {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: clamp(2.35rem, 9vw, 3.2rem);
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero-inner {
+    padding: 55px 0;
+  }
+
+  .orb {
+    max-width: 290px;
+  }
+
+  .visual {
+    min-height: 310px;
+  }
+
+  .card {
+    padding: 24px;
+    border-radius: 14px;
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 12px 18px;
+  }
+}
+
+/* 6. ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .wave-svg,
+  .orb {
+    animation: none !important;
+  }
+
+  .card,
+  .btn {
+    transition: none !important;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">JINYEONG<span>.</span></a>
+      <div class="links">
+        <a href="#about" data-ko="소개">About</a>
+        <a href="#research" data-ko="연구 경험">Research</a>
+        <a href="#skills" data-ko="기술과 관심사">Skills</a>
+        <a href="#projects" data-ko="프로젝트">Projects</a>
+        <a href="#contact" data-ko="연락처">Contact</a>
+        <button type="button" class="language-toggle" aria-label="한국어로 보기">한국어</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero" id="home">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow" data-ko="환경학 × 컴퓨터공학">
+            Environmental Science × Computer Engineering
+          </span>
+          <h1 data-ko="자연과 코드를<br><span class=&quot;gradient-text&quot;>연결하다.</span>">
+            Connecting<br>
+            <span class="gradient-text">
+              Nature & Code.
+            </span>
+          </h1>
+          <p data-ko="안녕하세요. 한국외국어대학교에서 환경학을 전공하고 컴퓨터공학을 이중전공하는 학부생입니다.">
+            Hi, I'm Jinyeong — an undergraduate student
+            at Hankuk University of Foreign Studies,
+            studying Environmental Science and
+            Computer Engineering.
+          </p>
+          <p data-ko="수질 연구, 환경 데이터, 소프트웨어 개발이 만나는 지점을 탐구하고 있습니다.">
+            Exploring the intersection of water quality
+            research, environmental data, and software
+            development.
+          </p>
+          <div class="actions">
+            <a href="#research" class="btn btn-primary" data-ko="연구 경험 보기">
+              Explore My Research
+            </a>
+            <a href="#about" class="btn btn-outline" data-ko="자기소개">
+              About Me
+            </a>
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Abstract water and data visualization">
+          <div class="orb" aria-hidden="true">
+            <svg class="wave-svg" viewBox="0 0 400 400"
+                 xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#62e0d0"/>
+                  <stop offset="1" stop-color="#c3e889"/>
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#water)"
+                 stroke-width="2" opacity=".75">
+                <path d="M0 195 Q50 145 100 195 T200 195 T300 195 T400 195"/>
+                <path d="M0 220 Q50 170 100 220 T200 220 T300 220 T400 220"
+                      opacity=".7"/>
+                <path d="M0 245 Q50 195 100 245 T200 245 T300 245 T400 245"
+                      opacity=".45"/>
+                <path d="M0 270 Q50 220 100 270 T200 270 T300 270 T400 270"
+                      opacity=".25"/>
+              </g>
+              <g fill="#c3e889">
+                <circle cx="65" cy="174" r="4"/>
+                <circle cx="160" cy="207" r="4"/>
+                <circle cx="285" cy="163" r="4"/>
+                <circle cx="340" cy="214" r="3"/>
+              </g>
+            </svg>
+            <div class="orb-center">
+              <strong>ENV × TECH</strong>
+              <small data-ko="탐구 · 분석 · 제작">EXPLORE · ANALYZE · BUILD</small>
+            </div>
+          </div>
+          <div class="visual-caption">
+            <span>●</span> <span data-ko="물 × 데이터 × 기술">Water × Data × Technology</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="container" id="about">
+      <div class="section-top">
+        <span class="section-num" data-ko="01 / 소개">01 / INTRODUCTION</span>
+        <h2 data-ko="자기소개">About Me</h2>
+        <p class="desc" data-ko="두 분야를 하나의 방향으로 연결합니다. 환경을 이해하고 컴퓨팅으로 현실의 문제를 해결할 방법을 탐구합니다.">
+          Two disciplines, one direction: understanding
+          the environment and exploring how computing
+          can help solve real-world problems.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">◈</div>
+          <h3 data-ko="환경학">Environmental Science</h3>
+          <p data-ko="주전공으로, 수질과 환경 모니터링, 과학 연구에 특히 관심이 있습니다.">
+            My primary major, with a particular interest
+            in water quality, environmental monitoring,
+            and scientific research.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⌘</div>
+          <h3 data-ko="컴퓨터공학">Computer Engineering</h3>
+          <p data-ko="이중전공으로, 프로그래밍 지식을 쌓고 소프트웨어 개발을 배우고 있습니다.">
+            My double major, through which I am developing
+            programming knowledge and exploring
+            software development.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+        
+    <!-- RESEARCH -->
+    <section id="research" class="subtle-section">
+      <div class="container">
+    
+        <div class="section-top">
+          <span class="section-num" data-ko="02 / 실무 경험">
+            02 / HANDS-ON EXPERIENCE
+          </span>
+    
+          <h2 data-ko="수질 연구">Water Quality Research</h2>
+    
+          <p class="desc" data-ko="학부연구생&lt;br&gt;한국외국어대학교">
+            Undergraduate Research Student<br>
+            Hankuk University of Foreign Studies
+          </p>
+        </div>
+    
+        <p class="desc research-heading" data-ko="학부연구생으로서 수질 분석과 실험, 과학 데이터 관리에 관한 실무 경험을 쌓고 있습니다.">
+          As an undergraduate research student,
+          I gain practical experience in water
+          quality analysis, laboratory experiments,
+          and scientific data management.
+        </p>
+    
+        <div class="research-grid">
+    
+          <article class="card">
+            <span class="research-label" data-ko="연구 / 01">
+              RESEARCH / 01
+            </span>
+    
+            <h3 data-ko="수질 분석">Water Quality Analysis</h3>
+    
+            <p data-ko="총질소(TN)와 용존산소(DO) 측정 과정을 포함한 수질 시료 분석을 실습하고 있습니다.">
+              Gaining hands-on experience in
+              water quality sample analysis,
+              including total nitrogen (TN)
+              and dissolved oxygen (DO)
+              measurement procedures.
+            </p>
+    
+            <span class="tag" data-ko="수질">Water Quality</span>
+            <span class="tag">TN / DO</span>
+          </article>
+    
+          <article class="card">
+            <span class="research-label" data-ko="연구 / 02">
+              RESEARCH / 02
+            </span>
+    
+            <h3 data-ko="실험 기법">Laboratory Techniques</h3>
+    
+            <p data-ko="시료 준비와 자외선·가시광선 분광광도법(UV-Vis), 적정 등 분석 실험을 보조합니다.">
+              Assisting with sample preparation
+              and analytical experiments,
+              including UV-Vis spectrophotometry
+              and titration techniques.
+            </p>
+    
+            <span class="tag">UV-Vis</span>
+            <span class="tag" data-ko="적정">Titration</span>
+          </article>
+    
+          <article class="card">
+            <span class="research-label" data-ko="연구 / 03">
+              RESEARCH / 03
+            </span>
+    
+            <h3 data-ko="실험 데이터">Experimental Data</h3>
+    
+            <p data-ko="실험 결과를 정리하고 검량선을 다루며 측정 데이터를 검토해 연구실 활동을 지원합니다.">
+              Organizing experimental results,
+              working with calibration curves,
+              and reviewing measurement data
+              to support laboratory activities.
+            </p>
+    
+            <span class="tag" data-ko="검량선">Calibration</span>
+            <span class="tag" data-ko="데이터 관리">Data Management</span>
+          </article>
+    
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SKILLS -->
+    <section class="container" id="skills">
+      <div class="section-top">
+        <span class="section-num" data-ko="03 / 학습 과정">03 / LEARNING JOURNEY</span>
+        <h2 data-ko="기술과 관심사">Skills & Interests</h2>
+        <p class="desc" data-ko="프로그래밍 기초를 쌓는 동시에 환경 연구 실무 능력을 기르고 있습니다.">
+          Building a foundation in programming while
+          developing practical environmental research skills.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3 data-ko="프로그래밍 경험">Programming Experience</h3>
+          <p data-ko="사용해 본 프로그래밍 언어:">Programming language I have used:</p>
+          <span class="tag">Python</span>
+        </article>
+        <article class="card">
+          <h3 data-ko="현재 공부 중">Currently Studying</h3>
+          <span class="tag" data-ko="알고리즘">Algorithms</span>
+          <span class="tag" data-ko="기계학습">Machine Learning</span>
+          <span class="tag" data-ko="컴퓨터공학">Computer Engineering</span>
+        </article>
+        <article class="card">
+          <h3 data-ko="환경 분야 관심사">Environmental Interests</h3>
+          <span class="tag" data-ko="수질">Water Quality</span>
+          <span class="tag" data-ko="모니터링">Monitoring</span>
+          <span class="tag" data-ko="데이터 분석">Data Analysis</span>
+        </article>
+        <article class="card">
+          <h3 data-ko="앞으로의 방향">Future Direction</h3>
+          <p data-ko="환경 연구, 데이터 분석, 컴퓨팅 기술을 연결하는 소프트웨어를 탐구합니다.">
+            Exploring software solutions that connect
+            environmental research, data analysis,
+            and computing technologies.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="subtle-section">
+      <div class="container">
+        <div class="section-top">
+          <span class="section-num" data-ko="04 / 앞으로의 계획">04 / WHAT'S NEXT</span>
+          <h2 data-ko="계획 중인 프로젝트">Future Projects</h2>
+          <p class="desc" data-ko="프로그래밍 실력을 키우며 앞으로 탐구하고 싶은 아이디어입니다.">
+            Planned ideas I would like to explore
+            as my programming skills develop.
+          </p>
+        </div>
+        <div class="project-controls">
+          <label for="project-search" data-ko="검색">Search</label>
+          <input id="project-search" type="search" placeholder="Search projects"
+                 aria-label="Search projects" autocomplete="off">
+          <label for="project-tag" data-ko="태그">Tag</label>
+          <select id="project-tag" aria-label="Tag filter"></select>
+          <button id="project-reset" type="button" data-ko="조건 해제">Clear filters</button>
+        </div>
+        <p id="project-count" role="status" aria-live="polite"></p>
+        <div class="grid" id="project-list"></div>
+        <p id="project-empty" hidden></p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="container" id="contact">
+      <div class="section-top">
+        <span class="section-num" data-ko="05 / 연락처">05 / CONNECT</span>
+        <h2 data-ko="연락하기">Let's Connect</h2>
+      </div>
+      <div class="card contact-card">
+        <div>
+          <h3 data-ko="언제나 새로운 것을 배우고 있습니다.">Always exploring something new.</h3>
+          <p data-ko="환경 연구와 코딩 외에도 여가 시간에 오디오 믹싱과 마스터링을 배우고 있습니다.">
+            Beyond environmental research and coding,
+            I'm also learning audio mixing and mastering
+            in my free time.
+          </p>
+        </div>
+        <a class="btn btn-primary"
+           href="https://github.com/jinyeong-lab"
+           target="_blank"
+           rel="noopener noreferrer" data-ko="GitHub 방문하기 ↗">
+          Visit My GitHub ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span data-ko="© 2026 Jinyeong · 환경학 × 컴퓨터공학">© 2026 Jinyeong · Environmental Science × Computer Engineering</span>
+      <div data-ko="HTML과 CSS로 제작 · GitHub Pages에서 운영">Built with HTML & CSS · Hosted on GitHub Pages</div>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const button = document.querySelector('.language-toggle');
+      const translated = [...document.querySelectorAll('[data-ko]')];
+      translated.forEach(element => { element.dataset.en = element.innerHTML; });
+      button.addEventListener('click', () => {
+        const korean = document.documentElement.lang !== 'ko';
+        translated.forEach(element => {
+          element.innerHTML = korean ? element.dataset.ko : element.dataset.en;
+        });
+        document.documentElement.lang = korean ? 'ko' : 'en';
+        document.querySelector('nav').setAttribute('aria-label', korean ? '주 메뉴' : 'Main navigation');
+        document.querySelector('.visual').setAttribute('aria-label', korean ? '물과 데이터를 표현한 추상 이미지' : 'Abstract water and data visualization');
+        button.textContent = korean ? 'English' : '한국어';
+        button.setAttribute('aria-label', korean ? 'View in English' : '한국어로 보기');
+      });
+    })();
+  </script>
+  <script type="module" src="./project-app.mjs"></script>
+</body>
+</html>
+
