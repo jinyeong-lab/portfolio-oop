@@ -8,7 +8,7 @@
 
 - 개선한 페이지: https://jinyeong-lab.github.io/portfolio-oop/
 - 작업 전 코드: [baseline/index.html](baseline/index.html)
-- [1차 과제 당시 커밋](https://github.com/jinyeong-lab/jinyeong-lab.github.io/commit/f0142c1c06bd5283300d6cdf8ebb234d8b9f9959)
+- [이 저장소의 작업 전 보관 커밋](https://github.com/jinyeong-lab/portfolio-oop/commit/5b1d32ab2561d13b38a28b6d7b8fc13470c6842a)
 
 ## 2. 객체의 역할과 협력
 
